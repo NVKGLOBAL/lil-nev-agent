@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Lil Nev — NVK Agent</title>
+<meta name="description" content="Lil Nev, the NVK Agent. Chat, voice call, image creation, memory, and agent tools. Brain owned (Prototype-01), voice borrowed and labeled.">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body data-bg="nexus">
+<canvas id="bgCanvas" aria-hidden="true"></canvas>
+
+<header>
+  <div class="brand">
+    <img id="brandAvatar" alt="Lil Nev avatar">
+    <div>
+      <h1>LIL NEV <span>· NVK AGENT</span></h1>
+      <p id="statusLine">Prototype-01 brain (owned) · Cloudflare 8B voice (borrowed)</p>
+    </div>
+  </div>
+  <div class="head-actions">
+    <button id="sovereignToggle" class="pill" aria-pressed="false" title="Sovereign mode: owned brain only, no external model">Sovereign off</button>
+    <button id="callBtn" class="pill accent" title="Start a voice call">Call</button>
+  </div>
+</header>
+
+<main>
+  <section id="stage" aria-label="Avatar presence">
+    <div class="avatar-ring">
+      <img id="stageAvatar" alt="Lil Nev — NVK logo face, black NVK hoodie, over-ear headphones">
+      <div id="stateBadge">idle</div>
+    </div>
+    <p id="stageCaption">Lil Nev is here. Ask for work, an image, or tap Call.</p>
+    <div id="suggestions" aria-label="Suggestions"></div>
+  </section>
+
+  <section id="chatPanel" aria-label="Chat">
+    <div id="messages" role="log" aria-live="polite"></div>
+    <form id="composer">
+      <button type="button" id="micBtn" title="Speak instead of typing" aria-label="Voice input">🎙</button>
+      <input id="input" type="text" autocomplete="off" placeholder="Message Lil Nev…  (try: make an image of a red signal orb)">
+      <button type="submit" id="sendBtn">Send</button>
+    </form>
+  </section>
+
+  <nav id="tabs" aria-label="Panels">
+    <button data-tab="tools" class="active">Tools</button>
+    <button data-tab="agent">Agent run</button>
+    <button data-tab="memory">Memory</button>
+    <button data-tab="settings">Settings</button>
+  </nav>
+
+  <section id="tab-tools" class="tab active">
+    <h2>Tool registry</h2>
+    <p class="muted">Every tool either really runs in this page or is labeled not connected. Nothing simulated.</p>
+    <div id="toolGrid"></div>
+  </section>
+
+  <section id="tab-agent" class="tab">
+    <h2>Agent task run</h2>
+    <p class="muted">Give Lil Nev a task. It plans steps, runs the real tools below, and shows each step's actual result.</p>
+    <form id="agentForm">
+      <input id="agentInput" type="text" placeholder="e.g. Price check: cost 549, sell 3000, tax 30% — then remember the answer">
+      <button type="submit">Run</button>
+    </form>
+    <ol id="agentSteps"></ol>
+  </section>
+
+  <section id="tab-memory" class="tab">
+    <h2>Memory</h2>
+    <p class="muted">Stored in this browser only (localStorage). Say “remember that …” in chat, or add a fact here. Recalled facts are fed into chat.</p>
+    <form id="memoryForm">
+      <input id="memoryInput" type="text" placeholder="Add a fact to remember">
+      <button type="submit">Remember</button>
+    </form>
+    <ul id="memoryList"></ul>
+  </section>
+
+  <section id="tab-settings" class="tab">
+    <h2>Settings</h2>
+    <h3>Avatar</h3>
+    <div id="avatarPicker" class="picker"></div>
+    <h3>Chat background</h3>
+    <div id="bgPicker" class="picker"></div>
+    <h3>Your own key (BYOK, optional)</h3>
+    <p class="muted">Free by default on the borrowed Cloudflare 8B voice. Paste your own OpenAI-compatible API key + base URL to use your model instead. Stored only in this browser, sent only to the endpoint you set. No Gemini.</p>
+    <label>Base URL <input id="byokBase" type="url" placeholder="https://api.example.com/v1"></label>
+    <label>Model <input id="byokModel" type="text" placeholder="model-name"></label>
+    <label>API key <input id="byokKey" type="password" placeholder="sk-…"></label>
+    <button id="byokSave" type="button">Save BYOK</button>
+    <button id="byokClear" type="button">Clear</button>
+    <p id="byokState" class="muted"></p>
+    <h3>Plan</h3>
+    <p class="muted">$20/month single tier, same as the NVK Agent. Checkout is staged, not live — no payment is taken in this build.</p>
+  </section>
+</main>
+
+<div id="callOverlay" hidden role="dialog" aria-label="Voice call with Lil Nev">
+  <img id="callAvatar" alt="Lil Nev on a call">
+  <p id="callState">Starting…</p>
+  <p id="callTranscript"></p>
+  <form id="callTypedForm">
+    <input id="callTyped" type="text" placeholder="Type if the mic can't hear you">
+    <button type="submit">Send</button>
+  </form>
+  <div class="call-actions">
+    <button id="muteBtn" type="button">Mute</button>
+    <button id="hangupBtn" type="button" class="danger">End call</button>
+  </div>
+  <p class="muted small">Voice model: Cloudflare 8B (borrowed). Speech recognition runs on your device/browser when available.</p>
+</div>
+
+<footer>
+  <p>NVK Global · Nature · Vision · Kindness — Experience the future today. Brain owned, voice borrowed, labeled plain.</p>
+</footer>
+
+<script src="assets.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,40 @@
+# Lil Nev — NVK Agent
+
+A new, separate NVK Agent build (ordered 2026-12-12), cloning the NVK assistant's
+avatar and feature set into its own repo. The older agent at
+`nvkglobal.github.io/nvk-agent` is untouched.
+
+**Live:** https://nvkglobal.github.io/lil-nev-agent/ (GitHub Pages, served from `main` root — no build step)
+
+## What's real in this build
+
+| Feature | Status | How |
+|---|---|---|
+| Avatar presence (idle / working / speaking) | Works | Current NVK avatar stills embedded as data URIs in `assets.js` (connector is text-only; animated video originals stay in the workspace until a web upload) |
+| Chat | Works | Cloudflare 8B via the CODEXA Worker — **borrowed, labeled on every reply** |
+| Sovereign mode | Works | Prototype-01 brain (**owned**) only; no external model |
+| Voice call | Works | Device speech recognition + spoken replies, typed fallback where recognition is unavailable (honest, no fake listening) |
+| Image generation | Works | "Make an image of …" routes to the Worker's image endpoint; provider named on every image (third-party, borrowed) |
+| Memory | Works | Browser-local (localStorage), recalled into chat |
+| Money math | Works | Deterministic calculator in `app.js` — the model never does money math |
+| Agent task runs | Works | Plans steps, runs the real tools, shows each result |
+| Panels / tool registry | Works | Every tool labeled works / not connected |
+| Settings: avatar + background pickers | Works | Saved in browser; Flower of Life + Buga sphere background drawn on canvas |
+| Suggestions | Works | One-tap starter prompts |
+| BYOK | Works | Your own OpenAI-compatible key/endpoint, stored only in your browser. No Gemini. |
+| Web search | Not connected | Labeled as such; never invents results |
+| Checkout | Staged | $20/month single tier positioning; no payment taken in this build |
+
+## Rules honored
+
+- **Logo law:** letters NVK only. No triangle-infinity-in-circle mark anywhere.
+- **Sacred geometry:** Flower of Life + Buga sphere only; image prompts explicitly ban hexagram / six-pointed star.
+- **Nothing fake:** borrowed model and third-party images are labeled; failures surface plainly.
+- Free by default, BYOK opt-in, no Gemini API.
+
+## Files
+
+- `index.html` — page shell
+- `styles.css` — theme
+- `app.js` — all logic (chat, voice, image routing, memory, calculator, agent runs, settings)
+- `assets.js` — embedded avatar stills (idle, working, armor, orb)

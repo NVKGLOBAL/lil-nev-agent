@@ -5,7 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Lil Nev — NVK Agent</title>
 <meta name="description" content="Lil Nev, the NVK Agent. Chat, voice call, image creation, memory, and agent tools. Brain owned (Prototype-01), voice borrowed and labeled.">
-<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="styles.css?v=2">
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#05070d">
+<link rel="icon" href="icon.svg">
 </head>
 <body data-bg="nexus">
 <canvas id="bgCanvas" aria-hidden="true"></canvas>
@@ -47,6 +50,8 @@
     <button data-tab="tools" class="active">Tools</button>
     <button data-tab="agent">Agent run</button>
     <button data-tab="memory">Memory</button>
+    <button data-tab="files">Files</button>
+    <button data-tab="accounts">Accounts</button>
     <button data-tab="settings">Settings</button>
   </nav>
 
@@ -74,6 +79,36 @@
       <button type="submit">Remember</button>
     </form>
     <ul id="memoryList"></ul>
+
+  <h3>Your profile (feeds chat, stored in this browser)</h3>
+    <label>Name <input id="profile-name" type="text" placeholder="What Lil Nev calls you"></label>
+    <label>Role <input id="profile-role" type="text" placeholder="e.g. Founder, NVK Global"></label>
+    <label>Notes <input id="profile-notes" type="text" placeholder="Anything Lil Nev should keep in mind"></label>
+    <button id="profileSave" type="button">Save profile</button>
+    <h3>Reminders</h3>
+    <ul id="reminderList"></ul>
+    <p class="muted small">Reminders fire while Lil Nev is open (notification too, if allowed). No server scheduler yet — labeled, not faked.</p>
+  </section>
+
+  <section id="tab-files" class="tab">
+    <h2>File workspace</h2>
+    <p class="muted">Text files stored in this browser. Create here or in chat: “create file notes.txt: hello”. Download anytime.</p>
+    <form id="fileForm">
+      <input id="fileName" type="text" placeholder="filename.txt">
+      <input id="fileContent" type="text" placeholder="File content">
+      <button type="submit">Save file</button>
+    </form>
+    <ul id="fileList"></ul>
+  </section>
+
+  <section id="tab-accounts" class="tab">
+    <h2>Connected accounts</h2>
+    <p class="muted">Real status only. Gmail / Instagram / Marketplace need an OAuth backend server before Lil Nev can touch them — that server doesn't exist yet, so these are honestly not connected. No fake green lights.</p>
+    <div class="tool"><b>Gmail</b><span class="tag off">not connected</span><p>Needs OAuth backend + your sign-in. Until then, Lil Nev can draft email text for you to send.</p></div>
+    <div class="tool"><b>Instagram</b><span class="tag off">not connected</span><p>Needs Meta app review + OAuth backend. Lil Nev can make the image and caption; posting is yours for now.</p></div>
+    <div class="tool"><b>Facebook Marketplace</b><span class="tag off">not connected</span><p>No public API for personal listings. Drafts and pricing math work here; posting stays in the app.</p></div>
+    <div class="tool"><b>Your model (BYOK)</b><span class="tag">works</span><p>Your own OpenAI-compatible key genuinely works client-side — set it in Settings. Stored only in this browser.</p></div>
+    <div class="tool"><b>CODEXA Worker tools</b><span class="tag">works</span><p>Chat voice (borrowed), brain (owned), image, search, and fetch run through the CODEXA Worker today.</p></div>
   </section>
 
   <section id="tab-settings" class="tab">
@@ -103,6 +138,8 @@
     <input id="callTyped" type="text" placeholder="Type if the mic can't hear you">
     <button type="submit">Send</button>
   </form>
+  <button id="tapHearBtn" type="button" class="accent" hidden>🔊 Tap to hear reply</button>
+  <p id="callDiag" class="muted small"></p>
   <div class="call-actions">
     <button id="muteBtn" type="button">Mute</button>
     <button id="hangupBtn" type="button" class="danger">End call</button>
@@ -115,6 +152,7 @@
 </footer>
 
 <script src="assets.js"></script>
-<script src="app.js"></script>
+<script src="app.js?v=2"></script>
+<script src="sprint.js?v=2"></script>
 </body>
 </html>

@@ -38,3 +38,12 @@ avatar and feature set into its own repo. The older agent at
 - `styles.css` — theme
 - `app.js` — all logic (chat, voice, image routing, memory, calculator, agent runs, settings)
 - `assets.js` — embedded avatar stills (idle, working, armor, orb)
+
+## Sprint 2026-12-12 (gap-close)
+Added: web search + fetch (CODEXA Worker, degraded-labeled), browser file workspace,
+JS code sandbox, reminders (in-app + notifications, honest limits), procedural
+canvas-motion video (labeled, not an AI video model), NVK knowledge pack + profile +
+persistent conversation memory, Accounts panel with real not-connected status,
+TTS hardening with tap-to-hear + diagnostics, PWA manifest + service worker
+(shell cached, API never cached). Still held: server computer/browser, real OAuth
+accounts, AI video model, sovereign hosting, checkout.

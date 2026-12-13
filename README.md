@@ -47,3 +47,21 @@ persistent conversation memory, Accounts panel with real not-connected status,
 TTS hardening with tap-to-hear + diagnostics, PWA manifest + service worker
 (shell cached, API never cached). Still held: server computer/browser, real OAuth
 accounts, AI video model, sovereign hosting, checkout.
+
+## Gap-close round 2 (2026-12-12 evening)
+Added (`gaps.js`): opt-in server memory sync to CODEXA Worker KV under a
+device-generated per-user key (export/import for other devices); Whisper
+hold-to-talk transcribe fallback (borrowed, labeled) for browsers without
+speech recognition; search retry/shorter-query fallback + "open result N";
+periodic-sync reminder backup where genuinely supported (~12h granularity,
+labeled) with SW notification handling; Gmail OAuth PKCE connect flow wired
+to the credential gate (needs the user's own Google client ID; read-only,
+token AES-GCM encrypted on device) + "check my email"; Meta app-ID capture
+with server-exchange gate labeled; BYOK live test ping with honest error
+path; 9s vertical multi-scene procedural video (title / motion-path image /
+outro + generated WebAudio tone music, downloadable, labeled); offline
+message queue; diagnostics panel with real endpoint checks + error log.
+Still gated (exact routes prepared in WORKER-ROUTES-FOR-CODEXA.md): AI video
+model (Cloudflare catalog has third-party text-to-video, paid per second —
+needs spend approval + Worker route), Instagram posting (Meta review +
+server secret exchange), true push scheduling (VAPID + cron), checkout.

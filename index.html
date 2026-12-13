@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Lil Nev — NVK Agent</title>
-<meta name="description" content="Lil Nev, the NVK Agent. Chat, voice call, image creation, memory, and agent tools. Brain owned (Prototype-01), voice borrowed and labeled.">
-<link rel="stylesheet" href="styles.css?v=3">
+<title>Lil Nev — your friendly front door to CODEXA</title>
+<meta name="description" content="Lil Nev is the friendly face and companion of the NVK ecosystem — your front door to CODEXA, the deep brain. Chat, voice call, image creation, memory, and agent tools. Brain owned (Prototype-01), voice borrowed and labeled.">
+<link rel="stylesheet" href="styles.css?v=4">
 <link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#05070d">
 <link rel="icon" href="icon.svg">
@@ -17,8 +17,8 @@
   <div class="brand">
     <img id="brandAvatar" alt="Lil Nev avatar">
     <div>
-      <h1>LIL NEV <span>· NVK AGENT</span></h1>
-      <p id="statusLine">Prototype-01 brain (owned) · Cloudflare 8B voice (borrowed)</p>
+      <h1>LIL NEV <span>· YOUR FRONT DOOR TO CODEXA</span></h1>
+      <p id="statusLine">Friendly companion of the NVK ecosystem · Prototype-01 brain (owned) · Cloudflare 8B voice (borrowed)</p>
     </div>
   </div>
   <div class="head-actions">
@@ -33,7 +33,8 @@
       <img id="stageAvatar" alt="Lil Nev — NVK logo face, black NVK hoodie, over-ear headphones">
       <div id="stateBadge">idle</div>
     </div>
-    <p id="stageCaption">Lil Nev is here. Ask for work, an image, or tap Call.</p>
+    <p id="stageCaption">Hi, I'm Lil Nev — the friendly face of NVK. Ask me anything, make an image, or tap Call.</p>
+    <p class="muted small">Lil Nev is your companion and front door. <a href="https://codexa.nvkglobal.workers.dev/" target="_blank" rel="noopener">CODEXA</a> is the deep brain behind the ecosystem — start here, go deep there.</p>
     <div id="suggestions" aria-label="Suggestions"></div>
   </section>
 
@@ -41,7 +42,7 @@
     <div id="messages" role="log" aria-live="polite"></div>
     <form id="composer">
       <button type="button" id="micBtn" title="Speak instead of typing" aria-label="Voice input">🎙</button>
-      <input id="input" type="text" autocomplete="off" placeholder="Message Lil Nev…  (try: make an image of a red signal orb)">
+      <input id="input" type="text" autocomplete="off" placeholder="Message Lil Nev…  (try: hi Lil Nev, what can you do?)">
       <button type="submit" id="sendBtn">Send</button>
     </form>
   </section>
@@ -102,13 +103,14 @@
   </section>
 
   <section id="tab-accounts" class="tab">
-    <h2>Connected accounts</h2>
+    <h2>About Lil Nev &amp; connected accounts</h2>
+    <p class="muted">Lil Nev is the friendly front door and companion of the NVK ecosystem. CODEXA is the deep brain — the owned Prototype-01 intelligence and the wider system behind this face. Lil Nev already runs on CODEXA Worker tools today; there is no separate bundle checkout yet, and none is claimed here. Go deep at <a href="https://codexa.nvkglobal.workers.dev/" target="_blank" rel="noopener">CODEXA</a>.</p>
     <p class="muted">Real status only. Gmail / Instagram / Marketplace need an OAuth backend server before Lil Nev can touch them — that server doesn't exist yet, so these are honestly not connected. No fake green lights.</p>
     <div class="tool"><b>Gmail</b><span class="tag off">not connected</span><p>Needs OAuth backend + your sign-in. Until then, Lil Nev can draft email text for you to send.</p></div>
     <div class="tool"><b>Instagram</b><span class="tag off">not connected</span><p>Needs Meta app review + OAuth backend. Lil Nev can make the image and caption; posting is yours for now.</p></div>
     <div class="tool"><b>Facebook Marketplace</b><span class="tag off">not connected</span><p>No public API for personal listings. Drafts and pricing math work here; posting stays in the app.</p></div>
     <div class="tool"><b>Your model (BYOK)</b><span class="tag">works</span><p>Your own OpenAI-compatible key genuinely works client-side — set it in Settings. Stored only in this browser.</p></div>
-    <div class="tool"><b>CODEXA Worker tools</b><span class="tag">works</span><p>Chat voice (borrowed), brain (owned), image, search, and fetch run through the CODEXA Worker today.</p></div>
+    <div class="tool"><b>CODEXA — the deep brain</b><span class="tag">works</span><p>Lil Nev is the face; CODEXA is the deep brain behind it. Chat voice (borrowed), brain (owned), image, search, and fetch run through the CODEXA Worker today. <a href="https://codexa.nvkglobal.workers.dev/" target="_blank" rel="noopener">Open CODEXA</a>.</p></div>
   </section>
 
   <section id="tab-settings" class="tab">
@@ -126,7 +128,7 @@
     <button id="byokClear" type="button">Clear</button>
     <p id="byokState" class="muted"></p>
     <h3>Plan</h3>
-    <p class="muted">$20/month single tier, same as the NVK Agent. Checkout is staged, not live — no payment is taken in this build.</p>
+    <p class="muted">$20/month single tier — unchanged. Lil Nev is part of the NVK ecosystem alongside CODEXA (the deep brain); no bundle checkout exists yet, so none is offered here. Checkout is staged, not live — no payment is taken in this build.</p>
   </section>
 </main>
 
@@ -148,12 +150,12 @@
 </div>
 
 <footer>
-  <p>NVK Global · Nature · Vision · Kindness — Experience the future today. Brain owned, voice borrowed, labeled plain.</p>
+  <p>NVK Global · Nature · Vision · Kindness — Experience the future today. Lil Nev is the friendly face; <a href="https://codexa.nvkglobal.workers.dev/" target="_blank" rel="noopener">CODEXA</a> is the deep brain. Brain owned, voice borrowed, labeled plain.</p>
 </footer>
 
 <script src="assets.js"></script>
-<script src="app.js?v=3"></script>
-<script src="sprint.js?v=3"></script>
-<script src="gaps.js?v=3"></script>
+<script src="app.js?v=4"></script>
+<script src="sprint.js?v=4"></script>
+<script src="gaps.js?v=4"></script>
 </body>
 </html>

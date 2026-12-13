@@ -5,7 +5,7 @@
 /* ---------- NVK Global knowledge pack (public-safe only) ---------- */
 const NVK_KNOWLEDGE = [
   "NVK Global = NEVIK: Nature, Vision, Kindness / Network, Visualize, Knowledge. Tagline: Experience the future today.",
-  "Brands: NVK TIME MACHINE (round smartwatch, NVK OS), NVK Records / Headphone Hero (music, $10/month membership), CODEXA (AI you own forever; Prototype-01 owned brain, borrowed voice labeled), NVK Agent / Lil Nev ($20/month single tier), NVK Nexus ecosystem, NVK Clothing.",
+  "Brands: NVK TIME MACHINE (round smartwatch, NVK OS), NVK Records / Headphone Hero (music, $10/month membership), CODEXA (AI you own forever; the deep brain — Prototype-01 owned brain, borrowed voice labeled), Lil Nev (the friendly front door / companion face of the NVK ecosystem, running on CODEXA tools; $20/month single tier, no bundle checkout yet), NVK Nexus ecosystem, NVK Clothing.",
   "Dealer listing service: monthly packages by lot size — 15 cars $600/mo, 30 $990, 60 $1,620, 150 $3,450, 300 $6,000, 1,000 $11,000, 2,000 $18,000, plus $150 per car sold. No free cars, no contract. Listings run inside the dealer's own accounts.",
   "Website Scorecard + Watch: $149 setup + $49/month. Speed-to-Lead Automation: $499 + $99/month.",
   "Canon: Headphone Heroes Book 1 = Awakening the Frequency. Book 2 = THE EXODUS. The Trade stays unanswered.",
@@ -281,7 +281,7 @@ $("#toolGrid").innerHTML = TOOLS2.map(([n, s, d]) =>
   `<div class="tool"><b>${n}</b><span class="tag${s === "works" ? "" : " off"}">${s}</span><p>${d}</p></div>`).join("");
 
 /* ---------- suggestions refresh ---------- */
-const SUG2 = ["Make a video of a cat", "Search for NVK Global", "Run js: [1,2,3].map(x=>x*x).join(',')",
+const SUG2 = ["Hi Lil Nev — what can you help me with today?", "Tell me about CODEXA, the deep brain behind you", "Make a video of a cat", "Search for NVK Global", "Run js: [1,2,3].map(x=>x*x).join(',')",
   "Remind me in 10 minutes to check Marketplace", "Create file plan.txt: Ship Lil Nev sprint",
   "Make an image of a red signal orb over a city at night", "Price check: cost 549, sell 3000, tax 30%"];
 $("#suggestions").innerHTML = "";

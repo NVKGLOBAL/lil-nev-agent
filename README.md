@@ -1,8 +1,15 @@
-# Lil Nev — NVK Agent
+# Lil Nev — your friendly front door to CODEXA
 
-A new, separate NVK Agent build (ordered 2026-12-12), cloning the NVK assistant's
-avatar and feature set into its own repo. The older agent at
-`nvkglobal.github.io/nvk-agent` is untouched.
+Lil Nev is the friendly face and companion of the NVK ecosystem — the front
+door you talk to first. **CODEXA is the deep brain** behind it:
+https://codexa.nvkglobal.workers.dev/ — Lil Nev already runs on CODEXA Worker
+tools (owned Prototype-01 brain, borrowed voice labeled). Start here, go deep
+there. There is no bundle checkout yet and none is claimed; pricing is
+unchanged ($20/month single tier, checkout staged, no payment taken).
+
+Built 2026-12-12 in its own repo, cloning the NVK assistant's avatar and
+feature set. It supersedes the older NVK Agent: `nvkglobal.github.io/nvk-agent`
+now redirects here (that repo is archived, not deleted).
 
 **Live:** https://nvkglobal.github.io/lil-nev-agent/ (GitHub Pages, served from `main` root — no build step)
 
@@ -23,7 +30,7 @@ avatar and feature set into its own repo. The older agent at
 | Suggestions | Works | One-tap starter prompts |
 | BYOK | Works | Your own OpenAI-compatible key/endpoint, stored only in your browser. No Gemini. |
 | Web search | Not connected | Labeled as such; never invents results |
-| Checkout | Staged | $20/month single tier positioning; no payment taken in this build |
+| Checkout | Staged | $20/month single tier, unchanged; part of the NVK ecosystem alongside CODEXA, but no bundle checkout exists yet; no payment taken in this build |
 
 ## Rules honored
 

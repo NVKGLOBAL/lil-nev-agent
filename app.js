@@ -201,7 +201,8 @@ const SUGGESTIONS = [
   "Remember that my dealer package is $1,620 a month",
   "Price check: cost 549, sell 3000, tax 30%",
   "2, 4, 6, 8, 10, 12",
-  "Draft a short outreach email for a car dealer",
+  "Hi Lil Nev — what can you help me with today?",
+  "Tell me about CODEXA, the deep brain behind you",
 ];
 for (const s of SUGGESTIONS) {
   const b = document.createElement("button"); b.type = "button"; b.textContent = s;
@@ -216,7 +217,7 @@ function renderSovereign() {
   b.setAttribute("aria-pressed", String(sovereign));
   $("#statusLine").textContent = sovereign
     ? "Sovereign: Prototype-01 brain (owned) only — no external model"
-    : "Prototype-01 brain (owned) · Cloudflare 8B voice (borrowed)";
+    : "Friendly companion of the NVK ecosystem · Prototype-01 brain (owned) · Cloudflare 8B voice (borrowed)";
 }
 $("#sovereignToggle").onclick = () => { sovereign = !sovereign; store.set("sovereign", sovereign); renderSovereign(); };
 
@@ -386,8 +387,8 @@ document.querySelectorAll("#tabs button").forEach(b => b.onclick = () => {
 
 /* ---------- boot ---------- */
 drawBg(); applyAvatar(); applyBg(); renderSovereign(); renderMemory(); renderByok();
-setState("idle", "Lil Nev is here. Ask for work, an image, or tap Call.");
+setState("idle", "Hi, I'm Lil Nev — the friendly face of NVK. Ask me anything, make an image, or tap Call.");
 addMsg("agent",
-  "I'm Lil Nev, the NVK Agent. My brain is Prototype-01, owned by NVK. My voice is a borrowed Cloudflare 8B model, labeled on every reply. " +
+  "Hi, I'm Lil Nev — your friendly front door and companion in the NVK ecosystem. CODEXA is the deep brain behind me; my brain is Prototype-01, owned by NVK. My voice is a borrowed Cloudflare 8B model, labeled on every reply. " +
   "I can chat, take a voice call, make images (third-party service, provider named), remember facts in this browser, do exact money math with a real calculator, and run agent tasks with the tools below.",
   "Brain owned · voice borrowed · nothing simulated.");

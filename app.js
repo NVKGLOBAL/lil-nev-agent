@@ -1,7 +1,7 @@
 "use strict";
 /* Lil Nev — NVK Agent.
    Honesty rules baked in:
-   - Brain: Prototype-01 (owned) via the CODEXA Worker sovereign route.
+   - Brain: Prototype-20 (owned) via the CODEXA Worker sovereign route.
    - Voice/chat model: Cloudflare 8B (borrowed), labeled on every reply.
    - Images: third-party image service via the Worker, provider named.
    - Money math: deterministic calculator in this file, never the model.
@@ -77,7 +77,7 @@ function addMsg(role, text, meta, imgSrc) {
 
 const IDENTITY =
   "You are Lil Nev, the NVK Agent, built by NVK Global (Nature, Vision, Kindness). " +
-  "Your brain is Prototype-01, owned by NVK. Your voice right now is a borrowed Cloudflare 8B model — say so plainly if asked, never claim to be another company's assistant. " +
+  "Your brain is Prototype-20, owned by NVK. Your voice right now is a borrowed Cloudflare 8B model — say so plainly if asked, never claim to be another company's assistant. " +
   "Be direct, plain, and useful. Never invent facts, prices, or status. If you don't know, say so. " +
   "For money math, tell the user the built-in calculator handles it exactly.";
 
@@ -111,8 +111,8 @@ async function chatReply(userText) {
   }
   const j = await callWorkerChat(prompt);
   const meta = j.sovereign || j.tier === "sovereign"
-    ? "Prototype-01 brain (owned) — no external model called."
-    : "Cloudflare 8B (borrowed) voice · Prototype-01 brain (owned).";
+    ? "Prototype-20 brain (owned) — no external model called."
+    : "Cloudflare 8B (borrowed) voice · Prototype-20 brain (owned).";
   return { text: j.text || "(empty reply)", meta };
 }
 
@@ -173,7 +173,7 @@ async function handleUserText(text) {
         method: "POST", headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ prompt: seq[1], sovereign: true }),
       }).then(r => r.json());
-      reply = j.text; meta = "Prototype-01 brain (owned) — rule fit with its own caveat, no external model.";
+      reply = j.text; meta = "Prototype-20 brain (owned) — rule fit with its own caveat, no external model.";
     } else {
       const out = await chatReply(text);
       reply = out.text; meta = out.meta;
@@ -216,8 +216,8 @@ function renderSovereign() {
   b.textContent = sovereign ? "Sovereign on" : "Sovereign off";
   b.setAttribute("aria-pressed", String(sovereign));
   $("#statusLine").textContent = sovereign
-    ? "Sovereign: Prototype-01 brain (owned) only — no external model"
-    : "Friendly companion of the NVK ecosystem · Prototype-01 brain (owned) · Cloudflare 8B voice (borrowed)";
+    ? "Sovereign: Prototype-20 brain (owned) only — no external model"
+    : "Friendly companion of the NVK ecosystem · Prototype-20 brain (owned) · Cloudflare 8B voice (borrowed)";
 }
 $("#sovereignToggle").onclick = () => { sovereign = !sovereign; store.set("sovereign", sovereign); renderSovereign(); };
 
@@ -293,7 +293,7 @@ $("#micBtn").onclick = () => {
 /* ---------- tool registry (honest status) ---------- */
 const TOOLS = [
   ["chat.reply", "works", "Chat via Cloudflare 8B (borrowed), labeled. BYOK swaps in your model."],
-  ["brain.sequence", "works", "Prototype-01 (owned) sequence solving with its own caveats."],
+  ["brain.sequence", "works", "Prototype-20 (owned) sequence solving with its own caveats."],
   ["image.generate", "works", "Third-party image service via the Worker; provider named on every image."],
   ["voice.call", "works", "Device speech recognition + spoken replies; typed fallback where recognition is unavailable."],
   ["memory.remember / recall", "works", "Browser-local memory, fed into chat. Say “remember that …”."],
@@ -389,6 +389,6 @@ document.querySelectorAll("#tabs button").forEach(b => b.onclick = () => {
 drawBg(); applyAvatar(); applyBg(); renderSovereign(); renderMemory(); renderByok();
 setState("idle", "Hi, I'm Lil Nev — the friendly face of NVK. Ask me anything, make an image, or tap Call.");
 addMsg("agent",
-  "Hi, I'm Lil Nev — your friendly front door and companion in the NVK ecosystem. CODEXA is the deep brain behind me; my brain is Prototype-01, owned by NVK. My voice is a borrowed Cloudflare 8B model, labeled on every reply. " +
+  "Hi, I'm Lil Nev — your friendly front door and companion in the NVK ecosystem. CODEXA is the deep brain behind me; my brain is Prototype-20, owned by NVK. My voice is a borrowed Cloudflare 8B model, labeled on every reply. " +
   "I can chat, take a voice call, make images (third-party service, provider named), remember facts in this browser, do exact money math with a real calculator, and run agent tasks with the tools below.",
   "Brain owned · voice borrowed · nothing simulated.");

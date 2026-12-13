@@ -72,3 +72,26 @@ Still gated (exact routes prepared in WORKER-ROUTES-FOR-CODEXA.md): AI video
 model (Cloudflare catalog has third-party text-to-video, paid per second —
 needs spend approval + Worker route), Instagram posting (Meta review +
 server secret exchange), true push scheduling (VAPID + cron), checkout.
+
+## Limit round 2026-12-13 (`limit.js`)
+Pushed to the static-site ceiling, CODEXA parity where the Worker allows:
+streaming replies (real SSE, first-token time, stop button, labeled
+fallback); Order/Chaos slider always visible (bar + call overlay) driving a
+living Flower-of-Life/Buga background dramatically; CODEXA tab with live
+dream of the day + Dreambloom art, Weaver proposal read-only mirror,
+Prototype-20 brain tester (Fibonacci next term 21), live engine status,
+CODEXA Pro checkout link + live plan check (entitlement fails closed until
+the Stripe webhook secret is set — said plainly); persona depth (ranked
+memory injected unprompted, `/forget`, "what do you remember");
+approval-gated publishing queue with privacy scrub and copy/share/export
+(no "posted" state exists); generated-panel runtime — data-defined panels,
+schema-validated, text-only, allowlisted sources/actions, ready to render
+Weaver-created panels when CODEXA serves `/panels/generated` (built-in
+examples labeled built-in, import-your-own JSON included); onboarding job
+sentence; avatar ring/breathing tied to the slider; PWA shell v5.
+Tests: `node test-limit.mjs` (16 pure-helper tests) + jsdom boot test
+against the live Worker (streaming, dream, brain 21, money $1,463.70).
+Hard ceiling (needs server/credentials/money, gates labeled in-app):
+Gmail OAuth client ID, Instagram Meta review + secret exchange, server
+computer/browser, owned voice/image host budget, true push scheduling,
+AI video spend approval.

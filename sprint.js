@@ -5,7 +5,7 @@
 /* ---------- NVK Global knowledge pack (public-safe only) ---------- */
 const NVK_KNOWLEDGE = [
   "NVK Global = NEVIK: Nature, Vision, Kindness / Network, Visualize, Knowledge. Tagline: Experience the future today.",
-  "Brands: NVK TIME MACHINE (round smartwatch, NVK OS), NVK Records / Headphone Hero (music, $10/month membership), CODEXA (AI you own forever; the deep brain — Prototype-01 owned brain, borrowed voice labeled), Lil Nev (the friendly front door / companion face of the NVK ecosystem, running on CODEXA tools; $20/month single tier, no bundle checkout yet), NVK Nexus ecosystem, NVK Clothing.",
+  "Brands: NVK TIME MACHINE (round smartwatch, NVK OS), NVK Records / Headphone Hero (music, $10/month membership), CODEXA (AI you own forever; the deep brain — Prototype-20 owned brain, borrowed voice labeled), Lil Nev (the friendly front door / companion face of the NVK ecosystem, running on CODEXA tools; $20/month single tier, no bundle checkout yet), NVK Nexus ecosystem, NVK Clothing.",
   "Dealer listing service: monthly packages by lot size — 15 cars $600/mo, 30 $990, 60 $1,620, 150 $3,450, 300 $6,000, 1,000 $11,000, 2,000 $18,000, plus $150 per car sold. No free cars, no contract. Listings run inside the dealer's own accounts.",
   "Website Scorecard + Watch: $149 setup + $49/month. Speed-to-Lead Automation: $499 + $99/month.",
   "Canon: Headphone Heroes Book 1 = Awakening the Frequency. Book 2 = THE EXODUS. The Trade stays unanswered.",
@@ -261,7 +261,7 @@ handleUserText = async function (text) {
 /* ---------- tools registry refresh ---------- */
 const TOOLS2 = [
   ["chat.reply", "works", "Cloudflare 8B (borrowed), labeled. BYOK swaps in your model. NVK knowledge + profile + memory feed context."],
-  ["brain.sequence", "works", "Prototype-01 (owned) sequence solving with caveats."],
+  ["brain.sequence", "works", "Prototype-20 (owned) sequence solving with caveats."],
   ["image.generate", "works", "Third-party image service; provider named."],
   ["video.procedural", "works", "5s canvas-motion video over a generated image, downloadable. Labeled procedural — not an AI video model."],
   ["voice.call", "works", "Mic to text on device, spoken replies with tap-to-hear fallback + diagnostics."],

@@ -445,7 +445,7 @@ async function runDiagnostics() {
     const j = await (await fetchTimeout(WORKER + "/ai/status", {}, 15000)).json();
     return "ok, memory backend " + (j.memoryBackend || "?") + ", tiers " + (j.tiers || []).filter(x => x.configured).map(x => x.id).join("/");
   });
-  await check("Prototype-01 brain (owned)", async () => {
+  await check("Prototype-20 brain (owned)", async () => {
     const j = await (await fetchTimeout(WORKER + "/ai/generate", {
       method: "POST", headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ prompt: "2, 4, 6, 8, 10, 12", sovereign: true }),
@@ -559,7 +559,7 @@ function wireGaps() {
 /* ---------- tools registry: round-2 truth ---------- */
 const TOOLS3 = [
   ["chat.reply", "works", "Cloudflare 8B (borrowed), labeled. BYOK swaps in your model, with a real test ping. NVK knowledge + profile + memory feed context."],
-  ["brain.sequence", "works", "Prototype-01 (owned) sequence solving with caveats."],
+  ["brain.sequence", "works", "Prototype-20 (owned) sequence solving with caveats."],
   ["image.generate", "works", "Third-party image service; provider named."],
   ["video.procedural", "works", "9s vertical multi-scene canvas video: title, motion-path image, outro, generated tone music, downloadable. Labeled procedural — AI video models exist on Cloudflare (paid per second) but need a Worker route + spend approval."],
   ["voice.call", "works", "Mic to text on device; where recognition is missing, record → Cloudflare Whisper (borrowed, labeled). Spoken replies with tap-to-hear + diagnostics."],

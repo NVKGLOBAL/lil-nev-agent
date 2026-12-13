@@ -45,6 +45,9 @@ now redirects here (that repo is archived, not deleted).
 - `styles.css` — theme
 - `app.js` — all logic (chat, voice, image routing, memory, calculator, agent runs, settings)
 - `assets.js` — embedded avatar stills (idle, working, armor, orb)
+- `osview.js` / `osview.css` — NVK OS visual layer: dock, draggable windows over real sections, Classic view preserved
+- `os3d.js` — real 3D OS View (three.js): NVK orb, Flower of Life + Buga sphere geometry, section/capability node web, Order/Chaos-driven; lazy-loaded only in OS View, 2D fallback if WebGL fails
+- `vendor/three.module.min.js` — three.js r187 subset build (tree-shaken from npm `three@0.187.0`, MIT, license in `vendor/THREE-LICENSE.txt`); vendored locally, no CDN
 
 ## Sprint 2026-12-12 (gap-close)
 Added: web search + fetch (CODEXA Worker, degraded-labeled), browser file workspace,

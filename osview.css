@@ -197,3 +197,34 @@ body[data-state="speaking"] .os-orb-core{animation:os-pulse 1.1s ease-in-out inf
   .os-orb-halo,.os-orb-arcs,.os-orb-arcs2,.os-orb-core,.os-window{animation:none}
   .os-dock-btn{transition:none}
 }
+
+/* --- real 3D stage (os3d.js / vendored three.js, lazy OS View only).
+       Until .os3d-on, the stage is hidden and the 2D orb desktop is
+       exactly as before — that is also the WebGL-failure fallback. --- */
+.os3d-stage{display:none}
+body.os3d-on .os3d-stage{
+  display:block;position:relative;z-index:2;height:min(460px,64vh);min-height:340px;
+  border-radius:18px;overflow:hidden;
+  background:radial-gradient(ellipse 80% 70% at 50% 45%, rgba(0,255,136,.07), transparent 75%);
+}
+body.os3d-on[data-chaos="chaos"] .os3d-stage{
+  background:radial-gradient(ellipse 80% 70% at 50% 45%, rgba(255,72,60,.10), transparent 75%);
+}
+body.os3d-on .os-flower,body.os3d-on .os-orbit,body.os3d-on #osOrb{display:none}
+.os3d-canvas{display:block;width:100%;height:100%;touch-action:pan-y;cursor:grab}
+.os3d-canvas:active{cursor:grabbing}
+.os3d-labels{position:absolute;inset:0;pointer-events:none;z-index:3}
+.os3d-label{
+  position:absolute;left:0;top:0;white-space:nowrap;pointer-events:auto;
+  background:rgba(10,18,32,.82);border:1px solid rgba(55,182,255,.45);color:var(--text);
+  border-radius:999px;padding:4px 10px;font-size:11px;letter-spacing:.05em;
+  backdrop-filter:blur(6px);will-change:transform,opacity;
+}
+.os3d-label.open{border-color:rgba(0,255,136,.8);box-shadow:0 0 12px rgba(0,255,136,.4)}
+.os3d-loading{position:absolute;left:0;right:0;top:46%;text-align:center;z-index:2}
+body[data-os3d="live"] .os3d-loading{display:none}
+.os3d-hint{position:absolute;left:0;right:0;bottom:2px;text-align:center;margin:0;z-index:3;pointer-events:none}
+@media (max-width:699px){
+  body.os3d-on .os3d-stage{height:min(420px,58vh);min-height:320px}
+  .os3d-label{font-size:10px;padding:3px 8px}
+}

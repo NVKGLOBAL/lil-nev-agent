@@ -78,6 +78,11 @@ osView.id = "osView";
 osView.setAttribute("aria-label", "NVK OS visual layer — spatial front door");
 osView.innerHTML =
   '<div class="os-desktop" id="osDesktop">' +
+    '<div class="os3d-stage" id="os3dStage" aria-label="3D NVK orb and section node web">' +
+      '<div class="os3d-labels"></div>' +
+      '<p class="os3d-loading muted small">Loading 3D…</p>' +
+      '<p class="os3d-hint muted small">Drag to rotate · tap a node to open it · Order/Chaos slider drives the scene</p>' +
+    '</div>' +
     flowerSvg() +
     '<div class="os-orb-wrap">' +
       '<button type="button" id="osOrb" aria-label="NVK orb — open chat with Lil Nev">' +
@@ -106,7 +111,8 @@ osView.innerHTML =
     '</div>' +
     '<div id="osWindows"></div>' +
   '</div>' +
-  '<p class="os-honest muted small">Honest label: this is the NVK OS <b>visual layer</b> — a spatial front door, not a real operating system. ' +
+  '<p class="os-honest muted small">Honest label: this is the NVK OS <b>visual layer</b> — a real-time 3D spatial front door (three.js, vendored in this repo, no CDN), not a real operating system. ' +
+  'The node web is Lil Nev\'s real sections + capability registry (bright = works, dim = gated/not connected). If WebGL is unavailable it falls back to the 2D desktop. ' +
   'Every window the dock opens is a real Lil Nev section (chat, live CODEXA dream, Weaver mirror, Prototype-20 tester, generated panels, checkout), ' +
   'moved into a window frame. Brain owned (Prototype-20), voice borrowed (Cloudflare 8B), labeled plain. ' +
   'Order/Chaos slider above drives the orb and geometry, in both views.</p>' +
@@ -163,7 +169,7 @@ function syncDock() {
 function fitDesktop() {
   const desk = $("#osDesktop");
   if (!desk || innerWidth < 700 || desk.classList.contains("tiled")) { if (desk) desk.style.minHeight = ""; return; }
-  let bottom = 560;
+  let bottom = document.body.classList.contains("os3d-on") ? 720 : 560;
   openWins.forEach(w => { if (!w.minimized) bottom = Math.max(bottom, w.el.offsetTop + w.el.offsetHeight + 24); });
   desk.style.minHeight = bottom + "px";
 }
@@ -205,7 +211,7 @@ function openWindow(id) {
   const winW = id === "chat" ? 640 : 540;
   const off = (cascade++ % 5) * 34;
   el.style.left = Math.max(8, Math.min(deskW / 2 - winW / 2 + off, Math.max(8, deskW - winW - 8))) + "px";
-  el.style.top = (448 + off) + "px";
+  el.style.top = (document.body.classList.contains("os3d-on") ? 584 : 448) + off + "px";
   $("#osWindows").appendChild(el);
   openWins.set(id, { def, el, node, placeholder, minimized: false });
   el.addEventListener("pointerdown", () => focusWindow(id));
@@ -279,6 +285,31 @@ function syncStatus() {
 }
 setInterval(syncStatus, 1000);
 
+/* ---------- real 3D layer: lazy, OS View only, 2D fallback ---------- */
+let os3dHandle = null, os3dStarted = false;
+function ensure3d() {
+  if (os3dStarted) { os3dHandle?.setActive(true); return; }
+  os3dStarted = true;
+  document.body.classList.add("os3d-on"); // reserve stage; removed on failure
+  import("./os3d.js?v=1")
+    .then(m => m.initOs3d($("#os3dStage"), {
+      sections: OS_WINDOWS,
+      open: openWindow,
+      isOpen: id => openWins.has(id),
+      capabilities: () => [...document.querySelectorAll("#toolGrid .tool")].map(t => ({
+        name: t.querySelector("b")?.textContent || "",
+        status: t.querySelector(".tag")?.textContent.trim() || "",
+      })).filter(c => c.name),
+    }))
+    .then(h => { os3dHandle = h; fitDesktop(); })
+    .catch(err => {
+      console.warn("OS 3D unavailable, 2D desktop stays:", err);
+      document.body.classList.remove("os3d-on");
+      document.body.dataset.os3d = "fallback";
+      fitDesktop();
+    });
+}
+
 /* ---------- layout switch: OS front door <-> classic ---------- */
 function setLayout(next) {
   layout = osLayoutValid(next) ? next : "os";
@@ -290,8 +321,11 @@ function setLayout(next) {
   layoutBtn.title = layout === "os"
     ? "Switch to the classic stacked layout"
     : "Switch to the NVK OS spatial visual layer";
-  if (layout === "classic") closeAllWindows();
-  else if (!openWins.size) openWindow("chat"); // front door opens usable
+  if (layout === "classic") { closeAllWindows(); os3dHandle?.setActive(false); }
+  else {
+    ensure3d(); // lazy: three.js loads only when OS View is shown
+    if (!openWins.size) openWindow("chat"); // front door opens usable
+  }
   syncStatus(); fitDesktop();
 }
 setLayout(layout);
@@ -308,7 +342,7 @@ if (grid && !grid.querySelector("[data-os-tool]")) {
   const d = document.createElement("div");
   d.className = "tool"; d.dataset.osTool = "1";
   d.innerHTML = "<b>os.visual-layer</b><span class=\"tag\">works</span>" +
-    "<p>NVK OS spatial visual layer as the front door: orb, dock, draggable windows over Lil Nev's real sections. " +
+    "<p>NVK OS 3D visual layer as the front door: three.js orb + node web (vendored, no CDN), dock, draggable windows over Lil Nev's real sections. WebGL failure falls back to 2D. " +
     "Visual layer only — not a real operating system. Classic view one tap away, choice remembered.</p>";
   grid.appendChild(d);
 }

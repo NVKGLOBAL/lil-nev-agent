@@ -408,6 +408,10 @@ if (main && !$("#tab-codexa")) {
     '<p class="muted">Exact rule-finding with abstention. Try Fibonacci: 1, 1, 2, 3, 5, 8, 13</p>' +
     '<form id="brainForm" style="display:flex;gap:8px"><input id="brainInput" type="text" placeholder="1, 1, 2, 3, 5, 8, 13" style="flex:1">' +
     '<button type="submit">Ask the brain</button></form><pre id="brainOut" class="muted small" style="white-space:pre-wrap"></pre></div>' +
+    '<div id="abilitiesCard" class="tool" style="margin-top:10px"><b>Abilities (live in CODEXA)</b>' +
+    '<p class="muted">Cited answers, Deep Research, daily brief, automations, memory wiki, deck generator, self-writing skills — in CODEXA\'s Abilities panel. Google + Telegram gates named there.</p>' +
+    '<p id="abilitiesStatus" class="muted small">Checking ability gates…</p>' +
+    '<button id="briefBtn" type="button">Get today\'s brief</button><pre id="briefOut" class="muted small" style="white-space:pre-wrap"></pre></div>' +
     '<div id="statusCard" class="tool" style="margin-top:10px"><b>Engine status (live)</b><p class="muted">Loading…</p></div>' +
     '<div class="tool" style="margin-top:10px"><b>CODEXA Pro — $20/month</b>' +
     '<p class="muted">1 day free, then $20/month. Honest gate: checkout fails closed until the Stripe webhook secret is set on the Worker, so nobody can pay and get nothing. The link is live; entitlement switches on when the secret lands.</p>' +
@@ -427,6 +431,23 @@ if (main && !$("#tab-codexa")) {
       })).json();
       $("#brainOut").textContent = (j.text || "(empty)") + "\n— model: " + (j.model || "?") + " (owned)";
     } catch (err) { $("#brainOut").textContent = "Brain unreachable, plainly: " + err.message; }
+  });
+  fetch(WORKER + "/api/abilities/status").then((r) => r.json()).then((j) => {
+    const el = $("#abilitiesStatus"); if (!el) return;
+    el.textContent = "Automations KV: " + (j.automations && j.automations.kv ? "live" : "not bound") +
+      " · Skills KV: " + (j.skills && j.skills.kv ? "live" : "not bound") +
+      " · Telegram: " + (j.telegram && j.telegram.configured ? "configured" : "gated on BotFather token") +
+      " · Google: gated on OAuth client ID.";
+  }).catch(() => { const el = $("#abilitiesStatus"); if (el) el.textContent = "Ability status unreachable, plainly."; });
+  $("#briefBtn").addEventListener("click", async () => {
+    $("#briefOut").textContent = "Composing from CODEXA dream + memory…";
+    try {
+      const j = await (await fetch(WORKER + "/api/brief", {
+        method: "POST", headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ memoryItems: [], goals: [] }),
+      })).json();
+      $("#briefOut").textContent = (j.brief && j.brief.markdown) || "Brief unavailable, plainly.";
+    } catch (err) { $("#briefOut").textContent = "Brief unreachable, plainly: " + err.message; }
   });
   $("#planForm").addEventListener("submit", async (e) => {
     e.preventDefault();

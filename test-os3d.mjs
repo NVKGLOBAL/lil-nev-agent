@@ -17,6 +17,9 @@ assert.equal(capParent("checkout.codexa-pro"), "checkout");
 assert.equal(capParent("accounts.gmail"), "accounts");
 assert.equal(capParent("web.search / fetch"), "tools");
 assert.equal(capParent("os.visual-layer"), "settings");
+assert.equal(capParent("credits.simulator"), "crypto");
+assert.equal(capParent("wallet.readonly"), "crypto");
+assert.equal(capParent("treasury.sweep"), "crypto");
 assert.equal(capParent("unknown.thing"), "tools");
 
 /* Chaos color endpoints: green Order -> red Chaos */

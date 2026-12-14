@@ -34,6 +34,8 @@ export function capParent(name) {
     checkout: "checkout", publish: "agent", computer: "agent",
     video: "tools", web: "tools", calc: "tools", memory: "memory",
     accounts: "accounts", slider: "settings", os: "settings",
+    credits: "crypto", crypto: "crypto", wallet: "crypto",
+    treasury: "crypto", token: "crypto",
   };
   return map[p] || "tools";
 }

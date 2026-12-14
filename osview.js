@@ -28,6 +28,7 @@ const OS_WINDOWS = [
   { id: "brain", short: "Brain",    title: "Prototype-20 tester",    icon: "∑", sel: "#brainForm", closest: ".tool" },
   { id: "panels", short: "Panels",   title: "Generated panels",       icon: "▦", sel: "#genPanels" },
   { id: "checkout", short: "Pro", title: "CODEXA Pro checkout",    icon: "$", sel: "#planForm", closest: ".tool" },
+  { id: "crypto", short: "Credits", title: "NVK Cloud Credits (simulation)", icon: "◉", sel: "#tab-crypto" },
   { id: "tools", short: "Tools",    title: "Tools",                  icon: "⚒", sel: "#tab-tools" },
   { id: "agent", short: "Agent",    title: "Agent run",              icon: "➤", sel: "#tab-agent" },
   { id: "memory", short: "Memory",   title: "Memory",                 icon: "✎", sel: "#tab-memory" },
@@ -291,7 +292,7 @@ function ensure3d() {
   if (os3dStarted) { os3dHandle?.setActive(true); return; }
   os3dStarted = true;
   document.body.classList.add("os3d-on"); // reserve stage; removed on failure
-  import("./os3d.js?v=1")
+  import("./os3d.js?v=2")
     .then(m => m.initOs3d($("#os3dStage"), {
       sections: OS_WINDOWS,
       open: openWindow,
@@ -333,6 +334,7 @@ setLayout(layout);
 /* Manifest shortcuts + deep links, wired for real. */
 if (location.hash === "#codexa") { setLayout("os"); openWindow("dream"); }
 else if (location.hash === "#call") { $("#callBtn")?.click(); }
+else if (location.hash === "#crypto") { setLayout("os"); openWindow("crypto"); }
 else if (location.hash === "#classic") setLayout("classic");
 else if (location.hash === "#os") setLayout("os");
 

@@ -2,8 +2,8 @@
    Periodic sync (where the browser genuinely supports it) checks mirrored
    reminders and notifies for due ones. Browser controls timing (~12h min);
    this is a backup check, not a minute-accurate scheduler. */
-const CACHE = "lilnev-shell-v8";
-const SHELL = ["./", "index.html", "styles.css?v=6", "osview.css?v=2", "app.js?v=6", "sprint.js?v=6", "gaps.js?v=6", "limit.js?v=6", "osview.js?v=2", "assets.js", "manifest.json", "icon.svg"];
+const CACHE = "lilnev-shell-v9";
+const SHELL = ["./", "index.html", "styles.css?v=7", "osview.css?v=2", "app.js?v=6", "sprint.js?v=6", "gaps.js?v=6", "limit.js?v=6", "crypto.js?v=1", "osview.js?v=3", "assets.js", "manifest.json", "icon.svg"];
 self.addEventListener("install", e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(SHELL)).then(() => self.skipWaiting())); });
 self.addEventListener("activate", e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== CACHE && k !== "lilnev-data").map(k => caches.delete(k)))).then(() => self.clients.claim())); });
 self.addEventListener("fetch", e => {

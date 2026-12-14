@@ -98,3 +98,26 @@ Hard ceiling (needs server/credentials/money, gates labeled in-app):
 Gmail OAuth client ID, Instagram Meta review + secret exchange, server
 computer/browser, owned voice/image host budget, true push scheduling,
 AI video spend approval.
+
+## Crypto layer 2026-12-13 (`crypto.js`) — SIMULATION, counsel-gated
+Wires the Dec 9, 2026 NVK Crypto Master PRD (utility A + Hybrid) into Lil Nev
+as an **NVK Credits** tab + OS dock/3D window. **NVK is not minted, not
+deployed, not for sale, and has no market price. Launch is not authorized;
+the counsel gate stands.** Nothing in this layer mints, deploys, sells,
+signs, or transfers anything.
+
+Real: the USD-denominated dynamic-conversion math (services priced in USD,
+NVK equivalent derived from a user-set *simulated* price — USD fixed, NVK
+dynamic; deterministic, `node test-crypto.mjs`, 38 assertions incl. a
+source guardrail that the only wallet RPC is `eth_requestAccounts`); the
+browser-local simulated Cloud Credit meter; read-only wallet connect via
+`window.ethereum` (address only, shown shortened, memory-only, never stored
+or sent; no signing/transactions/balance reads).
+
+Simulated/illustrative, labeled on every surface: Cloud Credits (no value,
+cannot be bought), prepaid bundles ($5/$20/$50 → 500/2,000/5,000 credits at
+1 credit = $0.01 reference), PRD illustrative service prices, simulated NVK
+price. Gated stubs: treasury sweep (refuses — counsel + audit + authorized
+deployment first), token itself, card on-ramp (Phase 2, licensed provider
+only, never in-house exchange/custody). Offline/local CODEXA needs no
+crypto, no wallet, no account — ever.

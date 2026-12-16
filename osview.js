@@ -106,7 +106,7 @@ osView.innerHTML =
     '</div>' +
     '<div class="os-toolbar" role="group" aria-label="Window controls">' +
       '<span class="os-toolbar-label">NVK OS visual layer</span>' +
-      '<button type="button" id="osTileBtn" aria-pressed="false">Tile</button>' +
+       '<button type="button" id="osTileBtn" aria-pressed="false" title="Panel layout: tap for Orbit / Grid / Stack">Orbit</button>' +
       '<button type="button" id="osCloseAllBtn">Close all</button>' +
       '<button type="button" id="osClassicBtn">Classic view</button>' +
     '</div>' +
@@ -202,6 +202,7 @@ function openWindow(id) {
   el.innerHTML =
     '<div class="os-win-head"><span class="os-win-title"><span aria-hidden="true">' + def.icon + '</span> ' + def.title + '</span>' +
     '<span class="os-win-actions">' +
+     '<button type="button" data-os-pin aria-pressed="false" aria-label="Pin ' + def.title + '" title="Pin — keep visible">📌</button>' +
     '<button type="button" data-os-min aria-label="Minimize ' + def.title + '">–</button>' +
     '<button type="button" data-os-close aria-label="Close ' + def.title + '">×</button>' +
     '</span></div><div class="os-win-body"></div>';
@@ -221,9 +222,49 @@ function openWindow(id) {
     const w = openWins.get(id);
     w.minimized = true; el.classList.add("minimized"); fitDesktop(); syncDock();
   };
+  const pinBtn = el.querySelector("[data-os-pin]");
+  const syncPin = () => { const p = pinnedWins.has(id); el.classList.toggle("pinned", p); pinBtn.setAttribute("aria-pressed", String(p)); };
+  pinBtn.onclick = () => { pinnedWins.has(id) ? pinnedWins.delete(id) : pinnedWins.add(id); savePins(); syncPin(); };
+  syncPin();
   makeDraggable(el, el.querySelector(".os-win-head"));
   focusWindow(id); fitDesktop(); syncDock();
   if (id === "chat") setTimeout(() => $("#input")?.focus({ preventScroll: true }), 60);
+}
+
+/* 3D multi-panel parity with CODEXA (2026-12-15): pin windows +
+   Orbit/Grid/Stack arrange. Pins persist; pinned survive Close all. */
+let osPanelLayout = "orbit";
+const pinnedWins = new Set(JSON.parse(localStorage.getItem("lilnev_pinned_windows") || "[]"));
+function savePins(){ try{ localStorage.setItem("lilnev_pinned_windows", JSON.stringify([...pinnedWins])); }catch(e){} }
+function arrangeWindows(){
+  const desk = $("#osDesktop");
+  const wins = [...openWins.values()].filter(w => !w.minimized);
+  desk.classList.toggle("tiled", osPanelLayout === "grid");
+  const btn = $("#osTileBtn"); if (btn) btn.textContent = osPanelLayout[0].toUpperCase() + osPanelLayout.slice(1);
+  if (osPanelLayout === "grid" || innerWidth < 700) { wins.forEach(w => w.el.style.transform = ""); fitDesktop(); return; }
+  const deskW = desk.clientWidth || innerWidth;
+  const top = wins.reduce((a,w) => (+w.el.style.zIndex||0) > (+a.el.style.zIndex||0) ? w : a, wins[0]);
+  const baseY = document.body.classList.contains("os3d-on") ? 584 : 448;
+  wins.forEach((w,i) => {
+    if (osPanelLayout === "stack") {
+      w.el.style.width = Math.min(600, deskW - 32) + "px";
+      w.el.style.left = Math.max(8, deskW/2 - 300 + i*30) + "px";
+      w.el.style.top = baseY + i*28 + "px";
+      w.el.style.transform = "";
+    } else { /* orbit: focused centre-stage flat, others ringed + 3D tilt */
+      const focused = w === top;
+      const others = wins.filter(x => x !== top);
+      const idx = others.indexOf(w);
+      const angle = -Math.PI/2 + (idx / Math.max(1, others.length)) * Math.PI * 2;
+      const rw = focused ? Math.min(640, deskW*0.62) : Math.max(300, Math.min(440, deskW*0.42));
+      w.el.style.width = rw + "px";
+      w.el.style.left = Math.max(4, Math.min(deskW - rw - 4, deskW/2 + (focused ? 0 : Math.cos(angle)*(deskW/2 - rw/2 - 4)) - rw/2)) + "px";
+      w.el.style.top = baseY + (focused ? 0 : Math.sin(angle)*120 + 120) + "px";
+      const dx = focused ? 0 : Math.cos(angle);
+      w.el.style.transform = focused ? "" : "perspective(1100px) rotateY(" + (-dx*18) + "deg) scale(.96)";
+    }
+  });
+  fitDesktop();
 }
 function closeWindow(id) {
   const w = openWins.get(id);
@@ -234,7 +275,7 @@ function closeWindow(id) {
   openWins.delete(id);
   fitDesktop(); syncDock();
 }
-function closeAllWindows() { [...openWins.keys()].forEach(closeWindow); }
+function closeAllWindows() { [...openWins.keys()].filter(id => !pinnedWins.has(id)).forEach(closeWindow); }
 function makeDraggable(el, handle) {
   handle.addEventListener("pointerdown", (e) => {
     if (e.target.closest("button") || innerWidth < 700 || $("#osDesktop").classList.contains("tiled")) return;
@@ -258,10 +299,10 @@ $("#osOrb").onclick = () => openWindow("chat");
 $("#osClassicBtn").onclick = () => setLayout("classic");
 $("#osCloseAllBtn").onclick = closeAllWindows;
 $("#osTileBtn").onclick = (e) => {
-  const desk = $("#osDesktop");
-  const on = desk.classList.toggle("tiled");
-  e.currentTarget.setAttribute("aria-pressed", String(on));
-  fitDesktop();
+  const order = ["orbit", "grid", "stack"];
+  osPanelLayout = order[(order.indexOf(osPanelLayout) + 1) % order.length];
+  e.currentTarget.setAttribute("aria-pressed", String(osPanelLayout !== "orbit"));
+  arrangeWindows();
 };
 /* Actions inside windows that produce chat replies must surface chat:
    dream art button and generated-panel prompt buttons call
